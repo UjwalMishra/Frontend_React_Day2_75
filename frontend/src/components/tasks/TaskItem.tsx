@@ -1,4 +1,6 @@
 import type { UploadJob } from "../../context/TaskContext";
+import XMarkIcon from "../icons/XMark.svg?react";
+import Button from "../common/Button";
 
 interface TaskItemProps {
   job: UploadJob;
@@ -14,17 +16,17 @@ export const TaskItem = ({ job, onRemove }: TaskItemProps) => {
           <p className="text-xs text-gray-500 capitalize">{job.status}</p>
         </div>
         {job.status === "completed" && (
-          <button 
+          <Button
             onClick={() => onRemove(job.id)}
-            className="text-gray-400 hover:text-red-500 transition-colors"
+            variant="ghost"
+            size="sm"
+            className="text-gray-400 hover:text-rose-500 hover:bg-rose-50"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+            <XMarkIcon className="h-4 w-4" />
+          </Button>
         )}
       </div>
-      
+
       <div className="relative pt-1">
         <div className="flex mb-1 items-center justify-between">
           <div>
@@ -36,9 +38,8 @@ export const TaskItem = ({ job, onRemove }: TaskItemProps) => {
         <div className="overflow-hidden h-1.5 text-xs flex rounded bg-indigo-100">
           <div
             style={{ width: `${job.progress}%` }}
-            className={`shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center transition-all duration-500 ${
-              job.status === "completed" ? "bg-green-500" : "bg-indigo-600"
-            }`}
+            className={`shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center transition-all duration-500 ${job.status === "completed" ? "bg-green-500" : "bg-indigo-600"
+              }`}
           ></div>
         </div>
       </div>

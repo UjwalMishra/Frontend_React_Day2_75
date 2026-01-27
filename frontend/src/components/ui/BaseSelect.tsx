@@ -1,7 +1,7 @@
 import Select, { type StylesConfig, type GroupBase } from "react-select";
 import type { BaseSelectProps, Option } from "../../types/select";
 
-const baseStyles: StylesConfig<any, boolean, GroupBase<any>> = {
+const baseStyles: StylesConfig<Option, boolean, GroupBase<Option>> = {
     control: (base, state) => ({
         ...base,
         minHeight: "40px",
@@ -42,7 +42,7 @@ export default function BaseSelect<
     return (
         <Select
             {...props}
-            styles={{ ...baseStyles, ...props.styles } as any}
+            styles={{ ...baseStyles, ...props.styles } as StylesConfig<OptionType, IsMulti, Group>}
             className="text-sm"
             classNamePrefix="select"
         />

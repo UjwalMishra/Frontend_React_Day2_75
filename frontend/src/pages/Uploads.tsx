@@ -1,12 +1,15 @@
 import { useState, useRef, useCallback } from "react";
 import { useTasks } from "../context/TaskContext";
+import CloudUploadIcon from "../components/icons/CloudUpload.svg?react";
+import Button from "../components/common/Button";
+import SelectedFileList from "../components/ui/SelectedFileList";
+
 
 interface UploadedFile {
   id: string;
   file: File;
   name: string;
   size: string;
-  type: string;
 }
 
 export default function Uploads() {
@@ -29,7 +32,6 @@ export default function Uploads() {
       file,
       name: file.name,
       size: formatFileSize(file.size),
-      type: file.type,
     }));
     setFiles((prev) => [...prev, ...newFiles]);
   }, []);
@@ -59,8 +61,6 @@ export default function Uploads() {
     files.forEach((file) => {
       startUpload({ id: file.id, name: file.name });
     });
-    // Optionally clear files after starting "upload"
-    // setFiles([]);
   };
 
   return (
@@ -71,12 +71,13 @@ export default function Uploads() {
           <p className="text-slate-500 mt-2">Manage your files with drag and drop simplicity.</p>
         </div>
         {files.length > 0 && (
-          <button
+          <Button
             onClick={handleUploadAll}
-            className="px-6 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-all shadow-sm hover:shadow-md"
+            variant="primary"
+            size="lg"
           >
             Upload ({files.length})
-          </button>
+          </Button>
         )}
       </div>
 
@@ -101,9 +102,7 @@ export default function Uploads() {
 
         <div className={`w-16 h-16 rounded-full flex items-center justify-center transition-colors duration-300 ${isDragging ? "bg-indigo-100 text-indigo-600" : "bg-slate-100 text-slate-400 group-hover:bg-slate-200 group-hover:text-slate-500"
           }`}>
-          <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-          </svg>
+          <CloudUploadIcon className="w-8 h-8" />
         </div>
 
         <div className="text-center">
@@ -115,40 +114,11 @@ export default function Uploads() {
       </div>
 
       {/* File List */}
-      {files.length > 0 && (
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider px-1">Selected Files</h3>
-          <div className="grid gap-3">
-            {files.map((file) => (
-              <div
-                key={file.id}
-                className="group flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:border-slate-300 hover:shadow-sm transition-all animate-in fade-in slide-in-from-bottom-2 duration-300"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-slate-50 border border-slate-100 rounded-lg flex items-center justify-center text-slate-400 group-hover:bg-indigo-50 group-hover:text-indigo-500 group-hover:border-indigo-100 transition-colors">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414-5.414A1 1 0 0118.414 7V19a2 2 0 01-2 2z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="font-medium text-slate-800 line-clamp-1">{file.name}</p>
-                    <p className="text-xs text-slate-500 font-medium tracking-wide uppercase">{file.size}</p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => removeFile(file.id)}
-                  className="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"
-                  title="Remove file"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      <SelectedFileList
+        files={files}
+        onRemove={removeFile}
+      />
+
     </div>
   );
 }

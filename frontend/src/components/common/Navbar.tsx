@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
-import UserIcon from "../icons/UserIcon";
-import BellIcon from "../icons/BellIcon";
+import { FaBell, FaUser } from "react-icons/fa";
+import Button from "./Button";
 
 export const Navbar = () => {
   const location = useLocation();
@@ -37,11 +37,11 @@ export const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-4">
-            <button className="p-2 text-slate-400 hover:text-indigo-600 transition-colors">
-              <BellIcon color="black" size={20} />
-            </button>
+            <Button variant="ghost" size="sm" className="p-2">
+              <FaBell color="black" size={20} />
+            </Button>
             <div className="w-8 h-8 bg-red-300 rounded-full border border-slate-300 flex items-center justify-center">
-              <UserIcon color="white" size={20} />
+              <FaUser color="white" size={20} />
             </div>
           </div>
         </div>
